@@ -1,0 +1,126 @@
+/* ════════════════════════════════════════════
+   tokens.css
+   Variáveis principais do sistema.
+   Altere cores, fontes, espaçamentos e sombras aqui.
+   ════════════════════════════════════════════ */
+
+:root {
+
+  /* ─────────────────────────────
+     CORES DA MARCA
+     Roxo discreto, sem visual muito chamativo.
+     ───────────────────────────── */
+
+  --brand-50:  #f3f1ff;
+  --brand-100: #e2defc;
+  --brand-200: #c7bff5;
+  --brand-400: #8b7be8;
+  --brand-600: #5b4cc4;
+  --brand-800: #3f348f;
+  --brand-900: #2b2463;
+
+
+  /* ─────────────────────────────
+     CORES DE STATUS
+     Usadas em badges, métricas e avisos.
+     ───────────────────────────── */
+
+  --green-50:  #edf8ef;
+  --green-200: #a8d8b0;
+  --green-600: #2f7d3f;
+  --green-800: #1f5c2c;
+
+  --red-50:    #fff0f0;
+  --red-200:   #f3b0b0;
+  --red-400:   #df5a5a;
+  --red-600:   #a83232;
+  --red-800:   #792323;
+
+  --amber-50:  #fff6e5;
+  --amber-200: #f3cf83;
+  --amber-600: #9a6415;
+  --amber-800: #70470d;
+
+
+  /* ─────────────────────────────
+     FUNDOS / SUPERFÍCIES
+     Mantém o sistema claro e limpo.
+     ───────────────────────────── */
+
+  --surface-0: #ffffff;   /* cards, tabelas, painéis */
+  --surface-1: #f7f7f8;   /* sidebar, áreas suaves */
+  --surface-2: #f1f2f4;   /* fundo geral da página */
+  --surface-3: #e7e9ed;   /* divisórias e áreas destacadas */
+
+
+  /* ─────────────────────────────
+     TEXTOS
+     Preto suave, cinzas e textos secundários.
+     ───────────────────────────── */
+
+  --text-primary:   #1f2933;
+  --text-secondary: #59636f;
+  --text-tertiary:  #9aa3ad;
+
+
+  /* ─────────────────────────────
+     BORDAS
+     Bordas discretas para cards, inputs e tabelas.
+     ───────────────────────────── */
+
+  --border-subtle:  rgba(31, 41, 51, 0.07);
+  --border-default: rgba(31, 41, 51, 0.14);
+  --border-strong:  rgba(31, 41, 51, 0.24);
+
+
+  /* ─────────────────────────────
+     ARREDONDAMENTO
+     Padrão visual dos elementos.
+     ───────────────────────────── */
+
+  --r-sm:  6px;
+  --r-md:  9px;
+  --r-lg:  13px;
+  --r-xl:  18px;
+
+
+  /* ─────────────────────────────
+     ESPAÇAMENTOS
+     Usados em páginas, cards e blocos.
+     ───────────────────────────── */
+
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 14px;
+  --gap-lg: 20px;
+  --gap-xl: 28px;
+
+
+  /* ─────────────────────────────
+     FONTES
+     Fonte do sistema para parecer mais natural.
+     ───────────────────────────── */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+
+
+  /* ─────────────────────────────
+     SOMBRAS
+     Sombras leves, sem efeito exagerado.
+     ───────────────────────────── */
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 28px rgba(0,0,0,.12);
+  --shadow-overlay: 0 22px 60px rgba(0,0,0,.22);
+
+
+  /* ─────────────────────────────
+     TRANSIÇÕES
+     Movimento discreto nos botões e cards.
+     ───────────────────────────── */
+
+  --transition-fast: 100ms ease;
+  --transition-normal: 160ms ease;
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolKit PDF</title>
+
+  <!-- Ícones Tabler -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+
+  <!-- Folhas de estilo em ordem de dependência -->
+  <link rel="stylesheet" href="css/tokens.css"     />
+  <link rel="stylesheet" href="css/reset.css"      />
+  <link rel="stylesheet" href="css/layout.css"     />
+  <link rel="stylesheet" href="css/sidebar.css"    />
+  <link rel="stylesheet" href="css/topbar.css"     />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css"      />
+  <link rel="stylesheet" href="css/viewer.css"     />
+  <link rel="stylesheet" href="css/catcheck.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ════════════════════════════════════════
+       ASIDE — Barra lateral de navegação
+       Contém: logo, menu principal e rodapé
+  ════════════════════════════════════════ -->
+  <aside id="sidebar">
+
+    <!-- Cabeçalho da sidebar com logo -->
+    <div class="sb-header">
+      <div class="sb-logo">
+        <div class="sb-logo-icon">
+          <i class="ti ti-file-search" aria-hidden="true"></i>
+        </div>
+        <div class="sb-logo-copy">
+          <span class="sb-logo-name">ToolKit PDF</span>
+          <span class="sb-logo-sub">Análise de catálogos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegação principal -->
+    <nav class="sb-nav" aria-label="Menu principal">
+
+  <p class="sb-section-label">Ferramentas</p>
+
+  <button class="nav-item" id="nav-busca"
+    onclick="navigate('busca')" aria-current="page">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <span>Busca em PDF</span>
+  </button>
+
+  <p class="sb-section-label">Dados</p>
+
+  <button class="nav-item" id="nav-catalogos"
+    onclick="navigate('catalogos')">
+    <i class="ti ti-layout-list" aria-hidden="true"></i>
+    <span>Catálogos</span>
+    <em class="nav-badge" id="badge-cat"></em>
+  </button>
+
+  <button class="nav-item" id="nav-historico"
+    onclick="navigate('historico')">
+    <i class="ti ti-history" aria-hidden="true"></i>
+    <span>Histórico</span>
+    <em class="nav-badge" id="badge-hist"></em>
+  </button>
+
+  <!-- Botão do CatCheck - CORRETO aqui no menu -->
+  <button class="nav-item" id="nav-catcheck"
+    onclick="openCatCheck()">
+    <i class="ti ti-eye" aria-hidden="true"></i>
+    <span>CatCheck</span>
+    <em class="nav-badge" id="badge-catcheck"></em>
+
+  </button>
+
+</nav>
+
+    <!-- Rodapé da sidebar -->
+    <footer class="sb-footer">
+      <i class="ti ti-database" aria-hidden="true"></i>
+      Dados salvos localmente
+    </footer>
+
+  </aside>
+
+  <!-- ════════════════════════════════════════
+       MAIN — Área de conteúdo principal
+       Contém: topbar + páginas
+  ════════════════════════════════════════ -->
+  <div id="main">
+
+    <!-- HEADER / TOPBAR — Barra superior contextual -->
+    <header class="topbar" role="banner">
+
+  <div class="tb-icon" id="tb-icon">
+    <i class="ti ti-search" aria-hidden="true"></i>
+  </div>
+
+  <h1 class="tb-title" id="tb-title">
+    Busca em PDF
+  </h1>
+
+  <span class="tb-hint" id="tb-hint">
+    Carregue um PDF e insira os códigos
+  </span>
+
+</header>
+
+    <!-- ══════════════════════════════════════
+         PAGE: BUSCA
+         Seção principal de upload e pesquisa
+    ══════════════════════════════════════ -->
+    <section class="page active" id="page-busca" aria-label="Busca em PDF">
+
+      <!-- Card: Upload do PDF -->
+      <div class="card" id="card-upload">
+        <div class="card-hd">
+          <h2 class="card-title">
+            <i class="ti ti-file-upload" aria-hidden="true"></i> Arquivo PDF
+          </h2>
+        </div>
+
+        <!-- Área de drop (substituída por pill quando PDF carregado) -->
+        <div id="drop-area">
+          <div class="drop-zone" id="dropzone"
+            role="button" tabindex="0"
+            aria-label="Clique ou arraste um PDF aqui"
+            onclick="document.getElementById('finput').click()"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)">
+            <span class="dz-icon"><i class="ti ti-file-type-pdf" aria-hidden="true"></i></span>
+            <p class="dz-label">Clique ou arraste um PDF aqui</p>
+            <small class="dz-hint">Suporta PDFs com texto selecionável</small>
+          </div>
+        </div>
+
+        <!-- Input de arquivo oculto -->
+        <input type="file" id="finput" accept=".pdf"
+          style="display:none" onchange="onFileInputChange(this)" />
+
+        <!-- Barra de progresso (oculta por padrão) -->
+        <div class="progress-wrap" id="progress-wrap">
+          <div class="progress-bar"  id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Card: Entrada de códigos -->
+      <div class="card" id="card-codes">
+        <div class="card-hd">
+          <h2 class="card-title">
+            <i class="ti ti-barcode" aria-hidden="true"></i> Códigos para buscar
+          </h2>
+          <button class="btn btn-soft"
+            onclick="navigate('historico')"
+            title="Importar códigos de uma busca anterior">
+            <i class="ti ti-history" aria-hidden="true"></i> Do histórico
+          </button>
+        </div>
+
+        <textarea class="codes-box" id="codes-input"
+          aria-label="Códigos para buscar"
+          placeholder=""></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="runSearch()">
+            <i class="ti ti-search" aria-hidden="true"></i> Buscar no PDF
+          </button>
+          <button class="btn" onclick="clearSearch()">
+            <i class="ti ti-eraser" aria-hidden="true"></i> Limpar
+          </button>
+        </div>
+      </div>
+
+      <!-- Área de resultados (oculta até a 1ª busca) -->
+      <div id="results-area" class="results-area" hidden>
+
+        <!-- Métricas: 4 cards de estatística -->
+        <div class="stats-grid" role="region" aria-label="Resumo da busca">
+          <div class="stat-card">
+            <span class="stat-label">
+              <i class="ti ti-list-numbers" aria-hidden="true"></i> Total
+            </span>
+            <strong class="stat-value clr-purple" id="st-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">
+              <i class="ti ti-circle-check" aria-hidden="true"></i> Encontrados
+            </span>
+            <strong class="stat-value clr-green" id="st-found">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">
+              <i class="ti ti-circle-x" aria-hidden="true"></i> Não encontrados
+            </span>
+            <strong class="stat-value clr-red" id="st-notfound">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">
+              <i class="ti ti-copy" aria-hidden="true"></i> Repetidos no PDF
+            </span>
+            <strong class="stat-value clr-amber" id="st-repeated">0</strong>
+          </div>
+        </div>
+
+        <!-- Card: Lista de resultados com filtros -->
+        <div class="card">
+          <div class="card-hd card-hd--wrap">
+            <h2 class="card-title">
+              <i class="ti ti-table-row" aria-hidden="true"></i> Resultados
+            </h2>
+            <div class="card-actions">
+              <!-- Abas de filtro -->
+              <div class="tab-bar" role="tablist" aria-label="Filtrar resultados">
+                <button class="tab active" id="tab-all"
+                  onclick="setFilter('all')" role="tab">Todos</button>
+                <button class="tab" id="tab-found"
+                  onclick="setFilter('found')" role="tab">Encontrados</button>
+                <button class="tab" id="tab-notfound"
+                  onclick="setFilter('notfound')" role="tab">Não encontrados</button>
+                <button class="tab" id="tab-repeated"
+                  onclick="setFilter('repeated')" role="tab">Repetidos</button>
+              </div>
+              <button class="btn btn-xs" onclick="exportCSV()">
+                <i class="ti ti-download" aria-hidden="true"></i> CSV
+              </button>
+              <button class="btn btn-xs btn-soft" onclick="saveCatalog()">
+                <i class="ti ti-layout-list" aria-hidden="true"></i> Salvar catálogo
+              </button>
+            </div>
+          </div>
+
+          <ul class="results-list" id="results-list"
+            aria-label="Lista de resultados da busca"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: CATÁLOGOS
+         Listagem e edição dos catálogos salvos
+    ══════════════════════════════════════ -->
+   <section class="page" id="page-catalogos"
+  aria-label="Catálogos" hidden>
+
+  <div class="catalog-panel">
+
+    <div class="catalog-panel-head">
+
+      <h2 class="card-title">
+        <i class="ti ti-layout-list" aria-hidden="true"></i>
+        Catálogos salvos
+      </h2>
+
+    <button class="btn btn-primary" onclick="newCatalog()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      Novo catálogo
+    </button>
+
+  </div>
+
+   <!-- Lista de catálogos (preenchida pelo JS) -->
+      <div id="cat-list"></div>
+
+</div>
+
+     
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PAGE: HISTÓRICO
+         Buscas anteriores reutilizáveis
+    ══════════════════════════════════════ -->
+    <section class="page" id="page-historico"
+      aria-label="Histórico de buscas" hidden>
+
+      <div class="card card--row">
+        <h2 class="card-title">
+          <i class="ti ti-history" aria-hidden="true"></i> Histórico de buscas
+        </h2>
+        <button class="btn btn-danger" onclick="clearHistory()">
+          <i class="ti ti-trash" aria-hidden="true"></i> Limpar tudo
+        </button>
+      </div>
+
+      <!-- Lista do histórico (preenchida pelo JS) -->
+      <div id="hist-list"></div>
+
+    </section>
+
+
+  <section class="page" id="page-catcheck" aria-label="Ferramenta CatCheck" hidden>
+
+  <!-- Container onde a ferramenta será renderizada -->
+  <div id="catcheck-root"></div>
+</section>
+
+
+
+  </div><!-- /#main -->
+
+</div><!-- /#app -->
+
+<!-- ════════════════════════════════════════
+     OVERLAY — Visualizador de PDF
+     Aparece sobre todo o layout quando
+     o usuário clica em "Ver no PDF"
+════════════════════════════════════════ -->
+<div id="viewer-overlay" class="viewer-overlay"
+  role="dialog" aria-modal="true"
+  aria-label="Visualizador de PDF"
+  aria-hidden="true">
+
+  <div class="viewer-panel" id="viewer-panel">
+
+    <!-- Header do viewer -->
+    <header class="viewer-header">
+      <div class="viewer-header-left">
+        <span class="viewer-badge" id="viewer-badge">—</span>
+        <span class="viewer-filename" id="viewer-filename">—</span>
+      </div>
+
+      <nav class="viewer-nav" aria-label="Navegação entre ocorrências">
+
+        <div class="viewer-zoom-controls">
+
+        <button class="viewer-zoom-btn"
+          onclick="viewerZoomOut()"
+          title="Diminuir zoom">
+          <i class="ti ti-zoom-out"></i>
+        </button>
+
+        <button class="viewer-zoom-reset"
+          onclick="viewerZoomReset()"
+          title="Resetar zoom">
+          100%
+        </button>
+
+        <button class="viewer-zoom-btn"
+          onclick="viewerZoomIn()"
+          title="Aumentar zoom">
+          <i class="ti ti-zoom-in"></i>
+        </button>
+
+</div>
+              </nav>
+
+      <button class="viewer-close" onclick="closeViewer(null)"
+        aria-label="Fechar visualizador">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Body: canvas do PDF + canvas de realce sobrepostos -->
+    <div class="viewer-body" id="viewer-body">
+      <div class="viewer-canvas-wrap" id="viewer-canvas-wrap">
+        <canvas id="pdf-canvas"  class="pdf-canvas"></canvas>
+        <canvas id="hl-canvas"   class="hl-canvas" ></canvas>
+      </div>
+    </div>
+
+    <!-- Footer do viewer: info + pills de navegação -->
+    <footer class="viewer-footer">
+      <span class="viewer-footer-info" id="viewer-footer-info">—</span>
+      <div  class="viewer-page-pills"  id="viewer-page-pills"></div>
+    </footer>
+
+  </div><!-- /.viewer-panel -->
+
+</div><!-- /#viewer-overlay -->
+
+
+<!-- ════════════════════════════════════════
+     SCRIPTS — carregados no final do body
+     A ordem é essencial: config e state
+     devem existir antes dos demais módulos.
+════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<!-- 1. Configurações e estado global -->
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+
+<!-- 2. Camada de dados -->
+<script src="js/storage.js"></script>
+
+<!-- 3. Utilitários puros (sem efeitos colaterais) -->
+<script src="js/utils.js"></script>
+
+<!-- 4. Funcionalidades principais -->
+<script src="js/pdf-loader.js"></script>
+<script src="js/search.js"></script>
+<script src="js/viewer.js"></script>
+
+<!-- 5. Renderização de cada seção da UI -->
+<script src="js/ui-results.js"></script>
+<script src="js/ui-catalogs.js"></script>
+<script src="js/ui-history.js"></script>
+<script src="js/ui-catcheck.js"></script>
+
+<!-- 6. Navegação e bootstrap (sempre por último) -->
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* ════════════════════════════════════════════
+   reset.css
+   Reset global e comportamento padrão.
+   Tudo que é base do sistema fica aqui.
+   ════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────
+   RESET UNIVERSAL
+   Remove margens automáticas do navegador.
+   ───────────────────────────── */
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+
+/* ─────────────────────────────
+   HTML BASE
+   Define suavização e tamanho padrão.
+   ───────────────────────────── */
+
+html{
+
+  height:100%;
+
+  font-size:14px;
+
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+
+  text-rendering:optimizeLegibility;
+
+}
+
+
+/* ─────────────────────────────
+   BODY PRINCIPAL
+   Fundo geral e fonte do sistema.
+   ───────────────────────────── */
+
+body{
+
+  height:100%;
+
+  font-family:var(--font-sans);
+
+  font-size:14px;
+
+  line-height:1.5;
+
+  background:var(--surface-2);
+
+  color:var(--text-primary);
+
+  overflow:hidden;
+
+}
+
+
+/* ─────────────────────────────
+   BOTÕES
+   Remove estilos padrões do navegador.
+   ───────────────────────────── */
+
+button{
+
+  border:none;
+
+  background:none;
+
+  font-family:inherit;
+
+  font-size:inherit;
+
+  color:inherit;
+
+  cursor:pointer;
+
+}
+
+
+/* ─────────────────────────────
+   INPUTS E FORMULÁRIOS
+   Mantém tipografia consistente.
+   ───────────────────────────── */
+
+input,
+textarea,
+select{
+
+  font-family:inherit;
+
+  font-size:inherit;
+
+  color:inherit;
+
+}
+
+
+/* ─────────────────────────────
+   LISTAS
+   Remove bolinhas e números.
+   ───────────────────────────── */
+
+ul,
+ol{
+  list-style:none;
+}
+
+
+/* ─────────────────────────────
+   LINKS
+   Remove sublinhado padrão.
+   ───────────────────────────── */
+
+a{
+
+  text-decoration:none;
+
+  color:inherit;
+
+}
+
+
+/* ─────────────────────────────
+   TÍTULOS
+   Peso visual mais suave.
+   ───────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+  font-weight:600;
+
+  line-height:1.3;
+
+}
+
+
+/* ─────────────────────────────
+   IMAGENS E CANVAS
+   Evita estouro de layout.
+   ───────────────────────────── */
+
+img,
+svg,
+canvas{
+
+  max-width:100%;
+
+  display:block;
+
+}
+
+
+/* ─────────────────────────────
+   FOCUS ACESSÍVEL
+   Destaque discreto ao navegar.
+   ───────────────────────────── */
+
+:focus-visible{
+
+  outline:2px solid var(--brand-400);
+
+  outline-offset:2px;
+
+}
